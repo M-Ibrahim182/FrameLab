@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101013">
+<title>FrameLab — Video inspector</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><img width="32" src="icon.svg" alt=""><strong>FrameLab</strong><span class="privacy">● &nbsp; Local processing</span><div class="grow"></div>
+<button id="sample">Demo clip</button><button id="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button><button id="open" class="bright"><b>＋</b> Open video</button><input type="file" id="file" accept="video/*,.mkv,.mov,.webm,.m4v" hidden></header>
+<main>
+<div class="bar">
+<div class="source"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><strong id="name">Loading clip…</strong><small id="meta"></small></div>
+<div id="modes" aria-label="Inspection mode"><button data-mode="clean" aria-pressed="true">Original</button><button data-mode="onion">Onion skin</button><button data-mode="trail">Trails</button><button data-mode="split">Compare</button></div>
+</div>
+<div class="workspace">
+<div class="monitor">
+<div id="view"><canvas id="screen" width="1280" height="720" aria-label="Current video frame"></canvas><div id="loading" role="status">Indexing frames…</div></div>
+<div class="transport"><span id="clock">00:00.000</span><div class="grow"></div>
+<button id="prev" title="Previous frame (←)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
+<button id="play" title="Play or pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24"><path id="symbol" d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+<button id="next" title="Next frame (→)" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></svg></button><div class="grow"></div>
+<select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<aside>
+<div class="row"><h2>Inspector</h2><span class="led"></span></div>
+<label class="cap" for="number">Current frame</label>
+<div class="counter"><input id="number" type="number" value="1" min="1"><span id="total">/ —</span></div>
+<button id="pin"><svg viewBox="0 0 24 24"><path d="M6 3h12l-2 4v5l3 3H5l3-3V7ZM12 15v7"/></svg><span>Pin for comparison</span></button>
+<div id="extra" hidden><label id="amountLabel" for="amount">Opacity</label><input type="range" id="amount" min="0" max="100" value="45"></div>
+<hr>
+<div class="row"><h2>Selection</h2><button id="clear">Reset</button></div>
+<div class="pair"><button id="in" title="Set start at current frame (I)">In <strong>1</strong></button><button id="out" title="Set end at current frame (O)">Out <strong>—</strong></button></div>
+<small id="rangeText">Set In and Out for a loop</small>
+<hr>
+<label class="cap" for="format">Export</label>
+<select id="format"><option value="png">Current frame · PNG</option><option value="view">Inspector view · PNG</option><option value="gif">Selection · GIF</option><option value="sheet">Selection · Sprite sheet</option></select>
+<label id="stride" hidden>Every <input type="number" id="step" value="2" min="1" max="10000"> frames<small id="spec"></small></label>
+<button id="save" class="bright"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> <span>Export PNG</span></button>
+</aside>
+<div class="timeline">
+<div class="row"><h2>Timeline</h2><small id="duration"></small></div>
+<div id="rail"><div id="thumbs"></div><div id="region"></div><input id="seek" aria-label="Scrub frames" min="0" max="1" value="0" type="range"></div>
+<div id="ticks"></div>
+</div>
+</div>
+<footer>Drop a video anywhere &nbsp;·&nbsp; No uploads · Silent playback <a href="https://github.com/M-Ibrahim182/FrameLab">GitHub ↗</a></footer>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog id="keys"><button id="close" aria-label="Close">×</button><h2>Keyboard shortcuts</h2>
+<p>Space <span>Play / pause</span></p><p>← → <span>Step one frame</span></p><p>Shift + ← → <span>Step ten frames</span></p><p>I / O <span>Set loop start / end</span></p><p>P <span>Pin current frame</span></p><p>Home / End <span>First / last frame</span></p>
+<small>Silent playback. Open a local MP4, MOV, WebM or MKV supported by your browser. Use a recent Chromium browser for best codec support.</small></dialog>
+<script src="app.js" defer></script></body></html>
+

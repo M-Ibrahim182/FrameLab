@@ -1,0 +1,19 @@
+{
+  "name": "framelab",
+  "version": "1.0.0",
+  "description": "Local video frame inspector",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --minify --outfile=public/app.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "Ibrahim Yousaf",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "gifenc": "^1.0.3",
+    "mediabunny": "^1.66.8"
+  },
+  "private": true
+}
