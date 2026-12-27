@@ -6,6 +6,31 @@ const $=id=>document.getElementById(id),screen=$('screen'),ctx=screen.getContext
 const modes=[...document.querySelectorAll('[data-mode]')]
 let clip, pos=0, lo=0, hi=0, mode='clean', pinned=null, busy=false, playing=false
 let job=0, notice, drawing=false, pending=false, lastDraw=-1
+let zoom=1, dx=0, dy=0, drag
+function position(scale=zoom){
+  zoom=clamp(scale,1,8)
+  const w=screen.clientWidth,h=screen.clientHeight
+  const fit=Math.min(w/screen.width,h/screen.height)
+  const mx=Math.max(0,(fit*screen.width*zoom-w)/2), my=Math.max(0,(fit*screen.height*zoom-h)/2)
+  dx=clamp(dx,-mx,mx);dy=clamp(dy,-my,my)
+  screen.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')'
+  screen.classList.toggle('pan',zoom>1)
+  $('fit').textContent=zoom===1?'Fit':zoom+'×'
+}
+$('less').onclick=()=>position(zoom/2)
+$('more').onclick=()=>position(zoom*2)
+$('fit').onclick=()=>position(1)
+screen.onpointerdown=e=>{
+  if(zoom===1)return
+  screen.setPointerCapture(e.pointerId)
+  drag=[e.clientX-dx,e.clientY-dy]
+}
+screen.onpointermove=e=>{
+  if(!drag||!screen.hasPointerCapture(e.pointerId))return
+  dx=e.clientX-drag[0];dy=e.clientY-drag[1];position()
+}
+screen.onlostpointercapture=()=>drag=null
+new ResizeObserver(()=>position()).observe(screen)
 function tell(message,ms=4300){
   clearTimeout(notice)
   $('toast').textContent=message
@@ -205,7 +230,7 @@ async function load(file){
     const first=await canvasAt(candidate,i)
     clip?.input.dispose()
     clip=candidate;input=null
-    screen.width=w;screen.height=h
+    screen.width=w;screen.height=h;position(1)
     pos=i;lo=0;hi=n-1;pinned=null
     $('pin').querySelector('span').textContent='Pin for comparison'
     $('name').textContent=file.name

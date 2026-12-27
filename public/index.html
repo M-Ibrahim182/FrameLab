@@ -12,7 +12,8 @@
 </div>
 <div class="workspace">
 <div class="monitor">
-<div id="view"><canvas id="screen" width="1280" height="720" aria-label="Current video frame"></canvas><div id="loading" role="status">Indexing frames…</div></div>
+<div id="view"><div id="lens">
+<button id="less" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom and pan">Fit</button><button id="more" aria-label="Zoom in">+</button></div><canvas id="screen" width="1280" height="720" aria-label="Current video frame"></canvas><div id="loading" role="status">Indexing frames…</div></div>
 <div class="transport"><span id="clock">00:00.000</span><div class="grow"></div>
 <button id="prev" title="Previous frame (←)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
 <button id="play" title="Play or pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24"><path id="symbol" d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>

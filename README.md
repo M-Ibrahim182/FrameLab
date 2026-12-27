@@ -24,6 +24,8 @@ Inspect movement one frame at a time. Drop a local video into the browser, pin a
 | I / O | Set the first or last frame of the loop |
 | P | Pin the current frame for comparison |
 
+Zoom up to 8× with + and −, drag to pan and select the magnification to reset. Exports keep the full frame.
+
 Type a one-based frame number in the inspector or scrub the thumbnail strip. The timeline is spaced by frame index. Time labels use presentation timestamps relative to the first video frame. The displayed frame rate is an average.
 
 ## Export details

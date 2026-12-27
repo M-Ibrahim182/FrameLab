@@ -86,3 +86,9 @@ header button,#sample{padding:0 7px;font-size:12px}#open b{display:none}
 #stride{display:block}#stride[hidden]{display:none}
 #spec{display:block;margin-top:7px;color:#bbc1c8}
 #number{width:68%}
+
+#view{overflow:hidden}
+#lens{position:absolute;z-index:1;right:10px;bottom:10px;display:flex;gap:2px;background:#111b;border-radius:9px}
+#lens button{background:#15181dde;padding:0 9px;min-width:32px;min-height:32px}
+#screen.pan{cursor:grab;touch-action:none}
+#screen.pan:active{cursor:grabbing}
