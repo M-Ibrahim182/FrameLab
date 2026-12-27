@@ -1,0 +1,56 @@
+[
+  {
+    "day": 1,
+    "repo": "FrameLab",
+    "message": "feat: zoom and pan the video monitor without cropping exports",
+    "date": "2026-12-28",
+    "before": "0cc82da33ee3a66b5aeb938bbdc7ae8dc0503823",
+    "after": "54e5bd4055bd41ed0b0bafd139ee4c6740b13870",
+    "sha256": "6594a77f2f6f22dc8cdbb10e867e804eccc82b0690138e5c2611993972d3bdc1"
+  },
+  {
+    "day": 2,
+    "repo": "FrameLab",
+    "message": "feat: add fullscreen inspection with playback controls",
+    "date": "2026-12-29",
+    "before": "54e5bd4055bd41ed0b0bafd139ee4c6740b13870",
+    "after": "e7d12903b1ebec086d97437414459f93afb3174e",
+    "sha256": "50b5ad2a2d3eb6b717b83a42f29f0d2565cbf32ec9930794281ac82a89171cac"
+  },
+  {
+    "day": 5,
+    "repo": "FrameLab",
+    "message": "feat: export full-resolution video frames as WebP",
+    "date": "2027-01-01",
+    "before": "e7d12903b1ebec086d97437414459f93afb3174e",
+    "after": "f7e37f765aa5f736f6238c63a5a02a84e43fbb9e",
+    "sha256": "f0500e89676359f59c26eb139bf138dc66b4c967a6c706dcd5ab1ed3ad66171d"
+  },
+  {
+    "day": 7,
+    "repo": "FrameLab",
+    "message": "test: cover variable-rate timestamps and GIF timing at selection boundaries",
+    "date": "2027-01-03",
+    "before": "f7e37f765aa5f736f6238c63a5a02a84e43fbb9e",
+    "after": "f2e4f23b642059449c845bd7a5c3ca192aa39fee",
+    "sha256": "b09eff6c330a443e1a7b1f9682b670072b4cd034287b3faf016d1bc5bffbe81e"
+  },
+  {
+    "day": 10,
+    "repo": "FrameLab",
+    "message": "feat: bookmark and revisit frames in the current clip",
+    "date": "2027-01-06",
+    "before": "f2e4f23b642059449c845bd7a5c3ca192aa39fee",
+    "after": "b0a1f976d38d6426e689e27ed231b036dacee6fe",
+    "sha256": "131fcef21f7e33e4b8c73553f2570f7d0cdc2f294124b0cac069ad5a47eb7fe6"
+  },
+  {
+    "day": 13,
+    "repo": "FrameLab",
+    "message": "feat: inspect pixel coordinates and RGB values on zoomed frames",
+    "date": "2027-01-09",
+    "before": "b0a1f976d38d6426e689e27ed231b036dacee6fe",
+    "after": "1ddec3134279e4492e62287e5dbf9597fd3172d8",
+    "sha256": "33e5015a50d0d2ce306e9db26947361e5796a893fb59eb104d41acc269002e88"
+  }
+]
