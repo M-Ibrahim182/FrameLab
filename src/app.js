@@ -6,6 +6,17 @@ const $=id=>document.getElementById(id),screen=$('screen'),ctx=screen.getContext
 const modes=[...document.querySelectorAll('[data-mode]')]
 let clip, pos=0, lo=0, hi=0, mode='clean', pinned=null, busy=false, playing=false
 let job=0, notice, drawing=false, pending=false, lastDraw=-1
+const monitor=$('monitor')
+$('full').hidden=!document.fullscreenEnabled
+async function fullscreen(){
+  if(!document.fullscreenEnabled)return
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen()
+    else await monitor.requestFullscreen()
+  }catch{tell('Fullscreen is unavailable here.')}
+}
+$('full').onclick=fullscreen
+document.addEventListener('fullscreenchange',()=>$('full').setAttribute('aria-pressed',String(!!document.fullscreenElement)))
 let zoom=1, dx=0, dy=0, drag
 function position(scale=zoom){
   zoom=clamp(scale,1,8)
@@ -327,7 +338,7 @@ $('clear').onclick=()=>{if(clip){pause();lo=0;hi=clip.times.length-1;selection()
 window.onkeydown=e=>{
   if(!clip||busy||$('keys').open||e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input:not(#seek),select'))return
   const step=e.shiftKey?10:1
-  const action={' ':play,arrowleft:()=>go(pos-step),arrowright:()=>go(pos+step),home:()=>go(0),end:()=>go(clip.times.length-1),p:pin,i:$('in').onclick,o:$('out').onclick}[e.key.toLowerCase()]
+  const action={f:fullscreen,' ':play,arrowleft:()=>go(pos-step),arrowright:()=>go(pos+step),home:()=>go(0),end:()=>go(clip.times.length-1),p:pin,i:$('in').onclick,o:$('out').onclick}[e.key.toLowerCase()]
   if(action){e.preventDefault();action()}
 }
 window.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')}

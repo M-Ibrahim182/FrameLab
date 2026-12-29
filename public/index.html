@@ -11,8 +11,8 @@
 <div id="modes" aria-label="Inspection mode"><button data-mode="clean" aria-pressed="true">Original</button><button data-mode="onion">Onion skin</button><button data-mode="trail">Trails</button><button data-mode="split">Compare</button></div>
 </div>
 <div class="workspace">
-<div class="monitor">
-<div id="view"><div id="lens">
+<div class="monitor" id="monitor">
+<div id="view"><div id="lens"><button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)">⛶</button>
 <button id="less" aria-label="Zoom out">−</button><button id="fit" title="Reset zoom and pan">Fit</button><button id="more" aria-label="Zoom in">+</button></div><canvas id="screen" width="1280" height="720" aria-label="Current video frame"></canvas><div id="loading" role="status">Indexing frames…</div></div>
 <div class="transport"><span id="clock">00:00.000</span><div class="grow"></div>
 <button id="prev" title="Previous frame (←)" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></svg></button>
@@ -46,7 +46,7 @@
 </main>
 <div role="status" id="toast" hidden></div>
 <dialog id="keys"><button id="close" aria-label="Close">×</button><h2>Keyboard shortcuts</h2>
-<p>Space <span>Play / pause</span></p><p>← → <span>Step one frame</span></p><p>Shift + ← → <span>Step ten frames</span></p><p>I / O <span>Set loop start / end</span></p><p>P <span>Pin current frame</span></p><p>Home / End <span>First / last frame</span></p>
+<p>F <span>Toggle fullscreen</span></p><p>Space <span>Play / pause</span></p><p>← → <span>Step one frame</span></p><p>Shift + ← → <span>Step ten frames</span></p><p>I / O <span>Set loop start / end</span></p><p>P <span>Pin current frame</span></p><p>Home / End <span>First / last frame</span></p>
 <small>Silent playback. Open a local MP4, MOV, WebM or MKV supported by your browser. Use a recent Chromium browser for best codec support.</small></dialog>
 <script src="app.js" defer></script></body></html>
 

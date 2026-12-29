@@ -17,6 +17,7 @@ Inspect movement one frame at a time. Drop a local video into the browser, pin a
 
 | Key | Action |
 | --- | --- |
+| F | Toggle fullscreen on supported browsers |
 | Space | Play or pause |
 | ← / → | Step one frame |
 | Shift + ← / → | Step ten frames |
