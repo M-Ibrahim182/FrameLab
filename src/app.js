@@ -282,10 +282,14 @@ async function save(){
   if(type==='view'&&lastDraw!==pos){go(pos);tell('Wait for the frame to finish drawing, then export again.');return}
   lock(true)
   try{
-    if(type==='png'||type==='view'){
+    if(['png','webp','view'].includes(type)){
       const out=make(screen.width,screen.height)
       out.getContext('2d').drawImage(type==='view'?screen:await canvasAt(clip,pos),0,0)
-      download(await png(out),(type==='view'?mode:'frame')+'-'+(pos+1)+'.png')
+      if(type==='webp'){
+        const blob=await new Promise(resolve=>out.toBlob(resolve,'image/webp',.92))
+        if(blob?.type!=='image/webp')throw Error('This browser cannot encode WebP. Choose PNG.')
+        download(blob,'frame-'+(pos+1)+'.webp')
+      }else download(await png(out),(type==='view'?mode:'frame')+'-'+(pos+1)+'.png')
     }else{
       const list=indices(lo,hi,Number($('step').value)),sheet=type==='sheet'
       const {w,h,cols,rows}=layout(list.length,screen.width,screen.height,sheet)
@@ -312,9 +316,9 @@ async function save(){
 }
 $('format').onchange=()=>{
   const t=$('format').value
-  $('stride').hidden=['png','view'].includes(t)
+  $('stride').hidden=['png','view','webp'].includes(t)
   spec()
-  $('save').querySelector('span').textContent=t==='gif'?'Export GIF':t==='sheet'?'Export sprite sheet':'Export PNG'
+  $('save').querySelector('span').textContent=t==='gif'?'Export GIF':t==='sheet'?'Export sprite sheet':t==='webp'?'Export WebP':'Export PNG'
 }
 $('save').onclick=save
 $('open').onclick=()=>$('file').click()

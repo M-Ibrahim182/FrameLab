@@ -31,6 +31,7 @@ Type a one-based frame number in the inspector or scrub the thumbnail strip. The
 
 ## Export details
 
+- Choose **Current frame · WebP** for a smaller, lossy image at 92% quality on supported browsers.
 - **Current frame** saves a PNG at the displayed video resolution. **Inspector view** includes the active overlay or comparison wipe.
 - **GIF** loops the selection at source timing, independent of preview speed. Images use up to 128 colors, a 540-pixel longest side and a minimum delay of 20 ms. GIF timing is rounded to hundredths of a second.
 - **Sprite sheets** are PNGs in row-major order. The file name includes the grid and tile dimensions. Unused cells stay transparent. Tiles fit within 384 pixels per side and the sheet fits within 4096 × 4096.
